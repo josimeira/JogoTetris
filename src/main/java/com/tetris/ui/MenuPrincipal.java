@@ -21,7 +21,7 @@ public class MenuPrincipal extends JFrame {
         
         setTitle("Tetris - Menu Principal");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400, 500);
+        setSize(400, 550);
         setLocationRelativeTo(null);
         setResizable(false);
         
@@ -54,6 +54,12 @@ public class MenuPrincipal extends JFrame {
         JButton btnDoisJogadores = criarBotao("👥 Dois Jogadores");
         btnDoisJogadores.addActionListener(e -> doisJogadores());
         panel.add(btnDoisJogadores);
+        
+        panel.add(Box.createRigidArea(new Dimension(0, 15)));
+        
+        JButton btnIAvsJogador = criarBotao("🤖 Jogar contra IA");
+        btnIAvsJogador.addActionListener(e -> jogarContraIA());
+        panel.add(btnIAvsJogador);
         
         panel.add(Box.createRigidArea(new Dimension(0, 15)));
         
@@ -128,6 +134,19 @@ public class MenuPrincipal extends JFrame {
         TetrisDoisJogadores jogo = new TetrisDoisJogadores(nome1.trim(), nome2.trim());
         jogo.iniciar();
         this.setVisible(false);
+    }
+    
+    private void jogarContraIA() {
+        String nome = JOptionPane.showInputDialog(this, 
+                "Digite seu nome:", 
+                "Jogar contra IA", 
+                JOptionPane.QUESTION_MESSAGE);
+        
+        if (nome != null && !nome.trim().isEmpty()) {
+            TetrisIAvsJogador jogo = new TetrisIAvsJogador(nome.trim());
+            jogo.iniciar();
+            this.setVisible(false);
+        }
     }
     
     private void mostrarRanking() {
